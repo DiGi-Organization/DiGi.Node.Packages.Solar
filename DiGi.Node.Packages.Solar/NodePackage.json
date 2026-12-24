@@ -1,0 +1,47 @@
+{
+  "Name": "digi.solar.buildingradiation",
+  "Kind": "Step",
+  "EntryPoint": {
+    "Assembly": "DiGi.Node.Packages.Solar.dll",
+    "Type": "DiGi.Node.Packages.Solar.Classes.SolveStep"
+  },
+  "Capabilities": [],
+  "Sandbox": "Lpac",
+  "Parameters": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "required": [ "countyIds" ],
+    "additionalProperties": false,
+    "properties": {
+      "countyIds": { "type": "array", "items": { "type": "integer", "format": "digi-county-id" }, "minItems": 1, "maxItems": 50 },
+      "radii": { "type": "array", "items": { "type": "integer", "minimum": 0, "maximum": 500 }, "minItems": 1, "default": [ 0, 50, 100 ] },
+      "skipExisting": { "type": "boolean", "default": true },
+      "buildingCountMax": { "type": [ "integer", "null" ], "minimum": 1, "default": null },
+      "tileSize": { "type": "integer", "minimum": 50, "maximum": 1000, "default": 250 },
+      "buildingBatchSize": { "type": "integer", "minimum": 10, "maximum": 1000, "default": 100 },
+      "receiverCountMax": { "type": "integer", "default": 400 },
+      "casterTriangleCountMax": { "type": "integer", "default": 32000 },
+      "maxDegreeOfParallelism": { "type": "integer", "minimum": 0, "default": 0 }
+    }
+  },
+  "Inputs": [
+    { "Name": "tile", "Kind": "Object", "Count": "One", "Types": [ "DiGi.GIS.PostgreSQL.Solar.Classes.BuildingSolarRadiationTile" ] },
+    { "Name": "weather", "Kind": "Object", "Count": "One", "Types": [ "DiGi.EPW.Classes.EPWFile" ] }
+  ],
+  "Outputs": [
+    { "Name": "results", "Kind": "Object", "Count": "One", "Types": [ "DiGi.GIS.PostgreSQL.Solar.Classes.BuildingSolarRadiationTileResult" ] },
+    { "Name": "map", "Kind": "File", "Count": "One", "MediaTypes": [ "text/csv" ] }
+  ],
+  "Map": {
+    "Output": "map",
+    "Values": [ { "Column": "annualIrradiation", "Label": "Solar radiation per year", "Unit": "kWh/m²", "Scale": "Sequential" } ]
+  },
+  "Execution": { "Idempotent": true, "Deterministic": true, "MaxAttempts": 5, "Checkpoints": false },
+  "Requirements": {
+    "Minimum": { "LogicalProcessors": 2, "MemoryMiB": 4096, "FreeDiskGiB": 2 },
+    "Recommended": { "LogicalProcessors": 16, "MemoryMiB": 16384, "DownKbps": 20000 }
+  },
+  "Resources": { "MinThreads": 2, "PreferredThreads": 0, "Processes": 1 },
+  "Limits": { "WallClockMinutes": 720, "MemoryMiB": 4096, "OutputMiB": 64 },
+  "SolverVersion": 1
+}
