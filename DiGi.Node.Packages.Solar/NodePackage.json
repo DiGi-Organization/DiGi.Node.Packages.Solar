@@ -42,6 +42,6 @@
     "Recommended": { "LogicalProcessors": 16, "MemoryMiB": 16384, "DownKbps": 20000 }
   },
   "Resources": { "MinThreads": 2, "PreferredThreads": 0, "Processes": 1 },
-  "Limits": { "WallClockMinutes": 720, "MemoryMiB": 4096, "OutputMiB": 64 },
+  "Limits": { "WallClockMinutes": 720, "MemoryMiB": 4096, "OutputMiB": 16 },
   "SolverVersion": 1
 }
