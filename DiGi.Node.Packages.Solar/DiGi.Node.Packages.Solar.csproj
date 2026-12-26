@@ -16,13 +16,17 @@
     <PackageReference Include="Emgu.CV" Version="4.12.0.5764" />
     <PackageReference Include="MathNet.Numerics" Version="5.0.0" />
     <PackageReference Include="Microsoft.Bcl.AsyncInterfaces" Version="10.0.16" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.5" />
     <PackageReference Include="NetTopologySuite" Version="2.6.0" />
+    <PackageReference Include="NetTopologySuite.IO.GeoPackage" Version="2.0.0" />
     <PackageReference Include="Npgsql" Version="10.0.2" />
     <PackageReference Include="OsmSharp" Version="6.2.0" />
+    <PackageReference Include="Parquet.Net" Version="5.5.0" />
     <PackageReference Include="ProjNET4GeoAPI" Version="1.4.1" />
     <PackageReference Include="QuikGraph" Version="2.5.0" />
     <PackageReference Include="Snappier" Version="1.3.1" />
     <PackageReference Include="SolarCalculator" Version="3.6.0" />
+    <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="2.1.14" />
   </ItemGroup>
 
   <ItemGroup>
